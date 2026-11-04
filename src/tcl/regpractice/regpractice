@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# Usage:
+#       regpractice
+#       regpractice low_res
+#
+# Register Programming Practice Tool (Python 3.8+ with tkinter).
+
+utdtools=${UTDTOOLS}
+if [ "${utdtools}" ] ; then
+  libpath="${utdtools}/${UTDTOOLSVERSION}/tcl/regpractice"
+else
+  # Not installed under UTDTOOLS: run from the directory holding this script.
+  libpath=`dirname "$0"`
+fi
+
+if command -v utdpython >/dev/null 2>&1 ; then
+  python=utdpython
+elif command -v python3 >/dev/null 2>&1 ; then
+  python=python3
+else
+  echo "ERROR: could not find utdpython or python3 (Python 3.8 or later required)."
+  exit 1
+fi
+
+exec ${python} "${libpath}/regpractice.py" libpath "${libpath}" "$@"

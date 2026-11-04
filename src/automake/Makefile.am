@@ -64,7 +64,7 @@ dist_bin_SCRIPTS = bin/utdos bin/utduname bin/utdcustom_python bin/utdmodules \
 		   tcl/EZ/tcl/utdezlearn \
 		   tcl/cache/cachepractice \
 		   tcl/banks/membanks tcl/memory/mempractice \
-		   tcl/reg_programming/reg_programming \
+		   tcl/regpractice/regpractice \
 		   tcl/tomasulo/tomasulo
 
 config.recursive : 

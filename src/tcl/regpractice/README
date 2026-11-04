@@ -1,0 +1,46 @@
+Register Programming Practice Tool (regpractice)
+================================================
+
+A companion to mempractice for the Embedded Systems lectures.  Students
+practice programming memory mapped control registers for three circuits:
+
+  ADC            ADCCTL @ 0x01B0  (simplified teaching register)
+  Timer_A        TACTL  @ 0x0160  (MSP430 Timer_A layout) and TACCR0 @ 0x0172
+  Motor control  MOTCTL @ 0x01C0  (simplified H-bridge teaching register)
+
+Run
+---
+   regpractice            (or: python3 regpractice.py)
+   regpractice low_res    smaller window for low resolution displays
+   regpractice selftest   checks question generation/answer checking, no GUI
+
+Requires Python 3.8 or later with tkinter (standard library only).
+
+Modes
+-----
+   Write   Requirements are given; write the C statement, e.g.
+              ADCCTL = 0x26F0;
+              ADCCTL = INCH_2 | SHT_1 | DIV_2 | REFON | ADCON | ENC | SC;
+           Timer_A also asks for TACCR0 values for a given LED period.
+   Read    A register value is given; decode it (sensor, divider, mode,
+           duty cycle, direction, which H-bridge transistors are on, ...).
+   Modify  Change part of a register without disturbing the other bits,
+           e.g.  MOTCTL ^= DIR;   TACTL &= ~MC_3;
+           TACTL = (TACTL & ~TASSEL_3) | TASSEL_1;
+   Mixed   Random mix of the above.
+
+Answers may be a value (0x.., 0b.., decimal, or binary/hex/decimal using
+the Format box) or one or more C statements using the macros from the
+"C Header" button.  Clicking the register bits builds a value and copies
+it into the answer box.  A wrong answer lists the fields that are wrong.
+
+Show Answer uses turtle graphics: the turtle circles each control signal
+in the schematic, walks to its field in the register, and writes the bits
+and hex digits.  The Speed box sets slow / normal / fast / instant.
+
+Files
+-----
+   regpractice          shell launcher (uses utdpython if available)
+   regpractice.py       the program
+   adc.gif timer.gif motor.gif (+ *_small.gif for low_res)  schematics
+   good.gif incorrect.gif                                    feedback splash
