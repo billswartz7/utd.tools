@@ -3,6 +3,8 @@
 # Usage:
 #       mempractice
 #       mempractice low_res
+#       mempractice test <exam-database>
+#       mempractice testport <port> [host <hostname>]
 
 utdtools=${UTDTOOLS}
 if [ ! "${utdtools}" ] ; then
@@ -16,4 +18,4 @@ if [ ! "${utdtools}" ] ; then
 fi
 
 export DYLD_LIBRARY_PATH="${UTDTOOLS}/${UTDTOOLSVERSION}/lib/${UTDTOOLSOS}"
-DYLD_LIBRARY_PATH="${DYLD_LIBRARY_PATH}" cometTix -do ${utdtools}/${UTDTOOLSVERSION}/tcl/memory/memory.tcl -- libpath ${utdtools}/${UTDTOOLSVERSION}/tcl/memory $1
+DYLD_LIBRARY_PATH="${DYLD_LIBRARY_PATH}" cometTix -do ${utdtools}/${UTDTOOLSVERSION}/tcl/memory/memory.tcl -- libpath ${utdtools}/${UTDTOOLSVERSION}/tcl/memory "$@"
