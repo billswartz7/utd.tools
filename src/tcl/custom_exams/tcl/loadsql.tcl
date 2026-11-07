@@ -1,6 +1,9 @@
 #
-# $Id: loadsql.tcl,v 1.1 2020/04/06 14:59:52 bill Exp bill $
+# $Id: loadsql.tcl,v 1.2 2026/11/06 16:21:53 billswartz7 Exp $
 # $Log: loadsql.tcl,v $
+# Revision 1.2  2026/11/06 16:21:53  billswartz7
+# Updated for utd tools.
+#
 # Revision 1.1  2020/04/06 14:59:52  bill
 # Initial revision
 #

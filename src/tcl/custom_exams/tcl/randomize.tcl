@@ -1,6 +1,9 @@
 #
-# $Id: randomize.tcl,v 1.7 2024/09/20 19:53:31 billswartz7 Exp $
+# $Id: randomize.tcl,v 1.8 2026/11/07 15:41:35 billswartz7 Exp $
 # $Log: randomize.tcl,v $
+# Revision 1.8  2026/11/07 15:41:35  billswartz7
+# Updated for utd tools references.
+#
 # Revision 1.7  2024/09/20 19:53:31  billswartz7
 # Updated for utdtools.
 #
@@ -324,6 +327,36 @@ namespace eval utd {
 	  exit 1
 	}
 	source $source_filename
+
+      } elseif {$var_name == "UTDdb"} {
+	# UTDdb LatexField database table netid field
+        # UTDdb Password /Users/billswartz7/classes/EE4304/final/final_online.data.1.db exam Username Password
+	set var_name [lindex $line 1]
+	set db [lindex $line 2]
+	set dbtable [lindex $line 3]
+	set dbnetid [lindex $line 4]
+	set dbfield [lindex $line 5]
+	if {[file exists $db]} {
+	  set db_name [open_db $db $dbtable]
+	} else {
+	  set db_name ""
+	}
+	set key_data(op,$var_name) db
+	set key_data(db,$var_name) $db_name
+	set key_data(db_table,$var_name) $dbtable
+	set key_data(db_user,$var_name) $dbnetid
+	set key_data(db_field,$var_name) $dbfield
+	lappend fields $var_name
+	lappend keys $var_name
+
+      } elseif {$var_name == "UTDpool"} {
+	set orig_varname [lindex $line 1]
+	set var_name "UTDpool${orig_varname}"
+	lappend fields $var_name
+	lappend keys $var_name
+	set key_data(op,$var_name) pool
+	set key_data(values,$var_name) [lindex $line 2]
+
       } else {
 	lappend fields $var_name
 	lappend keys $var_name
@@ -348,7 +381,7 @@ namespace eval utd {
       foreach vname $keys {
 	set op $key_data(op,$vname)
 	# puts stderr "vname:$vname op: $op"
-	if {$op == "list"} {
+	if {($op == "list") || ($op == "pool")} {
 	  set ldata $key_data(values,$vname)
 	  set data_len [llength $ldata]
 	  set max_data [expr $data_len - 1]
@@ -421,6 +454,21 @@ namespace eval utd {
 	  }
 	  set $vname $val
 	  set dataS($i,$vname) $val
+	} elseif {$op == "db"} {
+	  set db_name $key_data(db,$vname)
+	  set db_table $key_data(db_table,$vname)
+	  set db_user $key_data(db_user,$vname)
+	  set db_field $key_data(db_field,$vname)
+	  # puts stderr "name:$db_name table:$db_table user:$db_user field:$db_field"
+	  #
+	  set user $dataS($i,2)
+	  set user_password [get_user_field $db_name $db_table $db_field $user]
+	  if {$user_password != ""} {
+	    set dataS($i,$vname) $user_password
+	  } else {
+	    utdmsg errmsg $routine "could not get user db field:$vname\n"
+	    puts stderr "set dataS $i,$vname $user_password"
+	  }
 	} else {
 	  utdmsg errmsg $routine "unknown operation:$op\n"
 	}
@@ -473,10 +521,13 @@ namespace eval utd {
     set routine "::utd::convert_to_pdf"
     set pgm htmldoc
 
+    set rootdir [::utdtools::rootdir]
+    set datadir [file join $rootdir ../src pgms htmldoc-1.9.9]
+
     set basename [file rootname $filename]
     set outname "${basename}.pdf"
 
-    set cmd "$pgm --no-title --webpage $filename -f $outname"
+    set cmd "$pgm --no-title --datadir $datadir --webpage $filename -f $outname"
 
     if {[catch {eval exec $cmd} result_msg]} {
       utdmsg imsg $routine ": $result_msg\n"

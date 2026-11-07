@@ -1,6 +1,19 @@
 #
-# $Id: build_exams.tcl,v 1.3 2021/05/05 02:43:49 bill Exp bill $
+# $Id: build_exams.tcl,v 1.5 2026/11/07 15:39:33 billswartz7 Exp $
 # $Log: build_exams.tcl,v $
+# Revision 1.5  2026/11/07 15:39:33  billswartz7
+# Updated for utdtools
+#
+# Revision 1.6  2026/10/12 13:44:31  billswartz7
+# Added missing ability to ignore comments.
+#
+# Revision 1.5  2025/10/08 16:09:50  billswartz7
+# Added program timeout to pdf conversion so we can figure out
+# why things didn't work properly.
+#
+# Revision 1.4  2025/10/08 15:55:53  billswartz7
+# Changed location of tex_bin_dir.
+#
 # Revision 1.3  2021/05/05 02:43:49  bill
 # Make sure to remove leading and trailing {}.  Added more
 # debug.
@@ -21,7 +34,6 @@ namespace eval utd {
   proc open_db {filename} {
     global env
     global argv
-    global autopath
     variable dbS
     set routine "::utd::open_db"
     utdtools::env_check true
@@ -89,7 +101,7 @@ namespace eval utd {
       }
       puts stderr "file copy -force -- $fname $exam_dir..."
       if {[catch {file copy -force -- $fname $exam_dir} result_msg]} {
-	icmessage errmsg $routine \
+	utdmsg errmsg $routine \
 	  "An error occurred copying $fname.\n$result_msg\n\n"
       }
     }
@@ -100,12 +112,12 @@ namespace eval utd {
 
     set routine "utd::read_latex"
     if {$filename == ""} {
-      icmessage errmsg $routine "No file name specified.\n"
+      utdmsg errmsg $routine "No file name specified.\n"
       return ;
     }
     set f [open $filename "r"]
     if {$f == ""} {
-      icmessage errmsg $routine "Could not open file:$filename\n"
+      utdmsg errmsg $routine "Could not open file:$filename\n"
       return ;
     }
     set file_data [read $f]
@@ -114,19 +126,26 @@ namespace eval utd {
     set master_full [file tail $filename]
     set master [file root $master_full]
     set fname [file join $exam_dir ${master}.${userid}.tex]
-    icmessage imsg $routine "Creating file:$fname\n"
+    utdmsg imsg $routine "Creating file:$fname\n"
     set fout [open $fname "w"]
     if {$fout == ""} {
-      icmessage errmsg $routine "Could not open file:$fname\n"
+      utdmsg errmsg $routine "Could not open file:$fname\n"
       return ;
     }
 
-    icmessage imsg $routine "Preparing exam: $userid\n"
+    utdmsg imsg $routine "Preparing exam: $userid\n"
     set debug_flag true
 
     set lines [split $file_data "\r\n"]
     set lcount 0
     foreach line $lines {
+      set fchar [string index $line 0]
+      # puts stderr " my fail: $line fchar:'$fchar'"
+      if {$fchar == {%} } {
+	incr lcount
+	# puts stderr " ignore comment on line:$lcount  $line"
+	continue
+      }
       set startidx 0
       set outline true
       incr lcount
@@ -147,7 +166,7 @@ namespace eval utd {
 	  }
 	  set outline false
 	  if {$debug_flag} {
-	    icmessage imsg $routine "found match ($lcount:$idx) : $line\n"
+	    utdmsg imsg $routine "found match ($lcount:$idx) : $line\n"
 	  }
 	  set intro [expr {$idx-1}]
 	  puts -nonewline $fout "[string range $line $startidx $intro]"
@@ -162,10 +181,27 @@ namespace eval utd {
 	    if {$debug_flag} {
 	      puts stderr "utd_var: $utd_var"
 	    }
+	    set prefix [string range $utd_var 0 6]
+	    set utd_pool_val -1
+	    if {$prefix == "UTDpool"} {
+	      set utd_var_str $utd_var
+	      set utd_fields [split $utd_var_str]
+	      set ulen [llength $utd_fields]
+	      if {$ulen == 2} {
+		set utd_var [lindex $utd_fields 0]
+		set utd_pool_val [lindex $utd_fields 1]
+	      }
+	      puts stderr "utd_var_str: $utd_var_str l:$ulen f:$utd_fields"
+	    }
 	    set val [query_db $utd_var $db_idx]
 	    set fchar [string index $val 0]
 	    if {$fchar == "\{" } {
 	      set val [string range $val 1 end-1]
+	      if {$utd_pool_val >= 0} {
+		set val [lindex $val $utd_pool_val]
+	      }
+	    } elseif {$utd_pool_val >= 0} {
+	      set val [lindex $val $utd_pool_val]
 	    }
 	    if {$debug_flag} {
 	      puts stderr "value: $val"
@@ -199,6 +235,10 @@ namespace eval utd {
 
   proc convert_to_pdf {tex_bin_dir exam_dir tex_file debug cleanup_files} {
     set routine "convert_to_pdf"
+    global statusG
+    global errorG
+    global outputG
+set debug true
     if {$debug} {
       puts stderr "bin:$tex_bin_dir"
       puts stderr "tex:$tex_file"
@@ -217,13 +257,19 @@ namespace eval utd {
       puts stderr "command: $cmd\n"
     }
 
+    set pgm_timeout 20000
     for {set tries 1} {$tries <= 2} {incr tries} {
-      if {[catch {eval exec $cmd} result_msg]} {
-	icmessage errmsg $routine "An error occurred converting $input_file.\n\
+      set cancel_id [after $pgm_timeout {set statusG timeout}]
+      if {[catch {eval bgexec statusG -output outputG -error errorG $cmd} result_msg]} {
+	utdmsg errmsg $routine "An error occurred converting $input_file.\n\
 Make sure base exam builds properly.\n\n"
-	icmessage errmsg $routine " problem message :\n$result_msg\n\n"
+	utdmsg errmsg $routine " problem message :\n$result_msg\n"
+	utdmsg errmsg $routine " output: $outputG :\nerror:$errorG\n"
+	utdmsg errmsg $routine " status: $statusG\n\n"
 	exit 1
-      } 
+      } else {
+	after cancel $cancel_id
+      }
     }
     # Remove conversion files 
     if {$cleanup_files} {
@@ -237,11 +283,12 @@ Make sure base exam builds properly.\n\n"
 }
 
 
+
 global argv
 set database ""
 set args $argv
 set args [utdscript_args]
-# puts stderr "args: $args"
+puts stderr "args: $args"
 set num_args [llength $args]
 set debug_flag false
 set single_item false
@@ -257,9 +304,9 @@ for {set i 0} {$i < $num_args} {incr i} {
   } elseif {$arg_el == "-nocleanup" } {
     set cleanup_files false
   } elseif {$arg_el == "help" } {
-    icmessage imsg null "Usage:\n"
-    icmessage imsg null "  build_exams \[-single] \[-nocleanup] <SQLdatabase>\n"
-    icmessage imsg null "  build_exams \[help]\n\n"
+    utdmsg imsg null "Usage:\n"
+    utdmsg imsg null "  build_exams \[-single] \[-nocleanup] <SQLdatabase>\n"
+    utdmsg imsg null "  build_exams \[help]\n\n"
     exit 0
   } else {
     set database $arg_el
@@ -271,6 +318,8 @@ if {$debug_flag} {
 }
 
 set tex_bin_dir /usr/local/texlive/2015/bin/x86_64-darwin/
+set tex_bin_dir /usr/local/texlive/2021/bin/universal-darwin
+set tex_bin_dir /usr/bin
 set table [utd::set_table exam]
 set db [utd::open_db $database]
 set num_items [utd::num_items $db $table]
@@ -297,4 +346,4 @@ for {set item 1} {$item <= $num_items} {incr item} {
 }
 
 utd::close_db $db
-icexit
+utdexit

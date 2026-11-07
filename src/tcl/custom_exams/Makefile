@@ -14,6 +14,7 @@ SCRIPTS = \
 	exam_versions \
 	loadsql \
 	make_report \
+	precanvas \
 	randomize \
 	section_update \
 	sendit
