@@ -46,7 +46,8 @@ UTDTOOLS=`dirname $cur_wd`
 UTDTOOLSVERSION=`basename $cur_wd`
 unset cur_wd
 
-PYTHON_NUM_RELEASE=3.8
+PYTHON_NUM_RELEASE=3.12.16
+PYTHON_MAJOR_RELEASE=3.12
 
 # delete out any reference to ./utd.tools/bin in path.
 NEWPATH=`echo $PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utd.tools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
@@ -69,8 +70,8 @@ uname > /dev/null || {
 }
 
 UTDTOOLSOS=`$UTDTOOLS/$UTDTOOLSVERSION/bin/utduname`
-UTDPYTHONHOME=$UTDTOOLS/$UTDTOOLSVERSION
-UTDPYTHONPATH=~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}/python${PYTHON_NUM_RELEASE}/lib-dynload
+PYTHONHOME=$UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+PYTHONPATH=~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 
 # add utd.tools binary to search path
 # allows user to type in utd.tools without full pathname.
@@ -100,10 +101,10 @@ fi
 echo "UTDTOOLS has been set to $UTDTOOLS"
 echo "UTDTOOLSOS has been set to $UTDTOOLSOS"
 echo "UTDTOOLSVERSION has been set to $UTDTOOLSVERSION"
-echo "UTDPYTHONHOME has been set to $UTDPYTHONHOME"
-echo "UTDPYTHONPATH has been set to $UTDPYTHONPATH"
+echo "PYTHONHOME has been set to $PYTHONHOME"
+echo "PYTHONPATH has been set to $PYTHONPATH"
 echo "DISPLAY has been set to $DISPLAY"
-export UTDPYTHONHOME UTDPYTHONPATH
+export PYTHONHOME PYTHONPATH
 if [ $UTDTOOLSOS = "HP-UX" ] ; then
   echo "SHLIB_PATH has been set to:"
   echo "    $SHLIB_PATH"

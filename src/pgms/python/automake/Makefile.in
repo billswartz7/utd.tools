@@ -1,0 +1,322 @@
+# Makefile.in for program Python interpreter
+#
+
+ACLOCAL = @ACLOCAL@
+AR = @AR@
+AUTOCONF = @AUTOCONF@
+AUTOHEADER = @AUTOHEADER@
+AUTOMAKE = @AUTOMAKE@
+AWK = @AWK@
+CC = @MCC@
+CFLAGS = @CFLAGS@
+CPP = @CPP@
+CPPFLAGS = @CPPFLAGS@
+CXX = @CXX@
+CXXCPP = @CXXCPP@
+CXXFLAGS = @CXXFLAGS@
+CYGPATH = @CYGPATH@
+DEFS = @DEFS@
+DLLTOOL = @DLLTOOL@
+DSYMUTIL = @DSYMUTIL@
+DUMPBIN = @DUMPBIN@
+ECHO_C = @ECHO_C@
+ECHO_N = @ECHO_N@
+ECHO_T = @ECHO_T@
+EGREP = @EGREP@
+EXEEXT = @EXEEXT@
+FGREP = @FGREP@
+FILECMD = @FILECMD@
+GREP = @GREP@
+LD = @LD@
+LDFLAGS = @LDFLAGS@
+LIBOBJS = @LIBOBJS@
+LIBS = @LIBS@
+LIBTOOL = @LIBTOOL@
+LIPO = @LIPO@
+LN_S = @LN_S@
+LTLIBOBJS = @LTLIBOBJS@
+LT_SYS_LIBRARY_PATH = @LT_SYS_LIBRARY_PATH@
+MAKEINFO = @MAKEINFO@
+MANIFEST_TOOL = @MANIFEST_TOOL@
+MCC = @MCC@
+NM = @NM@
+NMEDIT = @NMEDIT@
+OBJDUMP = @OBJDUMP@
+OBJEXT = @OBJEXT@
+OTOOL = @OTOOL@
+OTOOL64 = @OTOOL64@
+PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
+PACKAGE_NAME = @PACKAGE_NAME@
+PACKAGE_STRING = @PACKAGE_STRING@
+PACKAGE_TARNAME = @PACKAGE_TARNAME@
+PACKAGE_URL = @PACKAGE_URL@
+PACKAGE_VERSION = @PACKAGE_VERSION@
+PATH_SEPARATOR = @PATH_SEPARATOR@
+PKG_CFLAGS = @PKG_CFLAGS@
+PKG_HEADERS = @PKG_HEADERS@
+PKG_INCLUDES = @PKG_INCLUDES@
+PKG_LIBS = @PKG_LIBS@
+PKG_LIB_FILE = @PKG_LIB_FILE@
+PKG_STUB_LIB_FILE = @PKG_STUB_LIB_FILE@
+PKG_STUB_OBJECTS = @PKG_STUB_OBJECTS@
+PKG_STUB_SOURCES = @PKG_STUB_SOURCES@
+PKG_TCL_SOURCES = @PKG_TCL_SOURCES@
+RANLIB = @RANLIB@
+SED = @SED@
+SHELL = @SHELL@
+STRIP = @STRIP@
+TCL_BIN_DIR = @TCL_BIN_DIR@
+TCL_DEFS = @TCL_DEFS@
+TCL_EXTRA_CFLAGS = @TCL_EXTRA_CFLAGS@
+TCL_LD_FLAGS = @TCL_LD_FLAGS@
+TCL_LIBS = @TCL_LIBS@
+TCL_LIB_FILE = @TCL_LIB_FILE@
+TCL_LIB_FLAG = @TCL_LIB_FLAG@
+TCL_LIB_SPEC = @TCL_LIB_SPEC@
+TCL_SHLIB_LD_LIBS = @TCL_SHLIB_LD_LIBS@
+TCL_SRC_DIR = @TCL_SRC_DIR@
+TCL_STUB_LIB_FILE = @TCL_STUB_LIB_FILE@
+TCL_STUB_LIB_FLAG = @TCL_STUB_LIB_FLAG@
+TCL_STUB_LIB_SPEC = @TCL_STUB_LIB_SPEC@
+TCL_VERSION = @TCL_VERSION@
+TK_BIN_DIR = @TK_BIN_DIR@
+TK_BUILD_LIB_SPEC = @TK_BUILD_LIB_SPEC@
+TK_LIBS = @TK_LIBS@
+TK_LIB_FILE = @TK_LIB_FILE@
+TK_LIB_FLAG = @TK_LIB_FLAG@
+TK_LIB_SPEC = @TK_LIB_SPEC@
+TK_SRC_DIR = @TK_SRC_DIR@
+TK_STUB_LIB_FILE = @TK_STUB_LIB_FILE@
+TK_STUB_LIB_FLAG = @TK_STUB_LIB_FLAG@
+TK_STUB_LIB_SPEC = @TK_STUB_LIB_SPEC@
+TK_VERSION = @TK_VERSION@
+TK_XINCLUDES = @TK_XINCLUDES@
+UTDTOOLSGUI_DISABLE = @UTDTOOLSGUI_DISABLE@
+UTDTOOLS_AUTOTOOLS = @UTDTOOLS_AUTOTOOLS@
+UTDTOOLS_THREAD_BUILD = @UTDTOOLS_THREAD_BUILD@
+XMKMF = @XMKMF@
+X_CFLAGS = @X_CFLAGS@
+X_EXTRA_LIBS = @X_EXTRA_LIBS@
+X_LIBS = @X_LIBS@
+X_PRE_LIBS = @X_PRE_LIBS@
+abs_builddir = @abs_builddir@
+abs_srcdir = @abs_srcdir@
+abs_top_builddir = @abs_top_builddir@
+abs_top_srcdir = @abs_top_srcdir@
+ac_ct_AR = @ac_ct_AR@
+ac_ct_CC = @ac_ct_CC@
+ac_ct_CXX = @ac_ct_CXX@
+ac_ct_DUMPBIN = @ac_ct_DUMPBIN@
+bindir = @bindir@
+build = @build@
+build_alias = @build_alias@
+build_cpu = @build_cpu@
+build_os = @build_os@
+build_vendor = @build_vendor@
+builddir = @builddir@
+datadir = @datadir@
+datarootdir = @datarootdir@
+docdir = @docdir@
+dvidir = @dvidir@
+exec_prefix = @exec_prefix@
+host = @host@
+host_alias = @host_alias@
+host_cpu = @host_cpu@
+host_os = @host_os@
+host_vendor = @host_vendor@
+htmldir = @htmldir@
+includedir = @includedir@
+infodir = @infodir@
+libdir = @libdir@
+libexecdir = @libexecdir@
+localedir = @localedir@
+localstatedir = @localstatedir@
+mandir = @mandir@
+oldincludedir = @oldincludedir@
+pdfdir = @pdfdir@
+prefix = @prefix@
+program_transform_name = @program_transform_name@
+psdir = @psdir@
+runstatedir = @runstatedir@
+sbindir = @sbindir@
+sharedstatedir = @sharedstatedir@
+srcdir = @srcdir@
+sysconfdir = @sysconfdir@
+target_alias = @target_alias@
+top_build_prefix = @top_build_prefix@
+top_builddir = @top_builddir@
+top_srcdir = @top_srcdir@
+UTD_TOPDIR = @top_srcdir@/../../..
+UTD_INCLUDEDIR = @top_srcdir@/../../../include
+OPENSSL_PATH = @with_openssl@
+
+
+UTD_LIB_DIR=${libdir}
+UTD_BIN_DIR=${bindir}
+
+# Where utdpython resides
+UTDPYTHON_DIR=${UTD_TOPDIR}/bin/${UTDTOOLSOS}/utdpython
+UTDPYTHON_SRCDIR=${UTD_TOPDIR}/pgms/python/realsrc
+UTDPYTHON_OBJDIR=${UTDPYTHON_DIR}
+UTDPYTHON_PNAME=utdpython${LIB_EXT}
+UTDPYTHON_PATH=${UTDPYTHON_OBJDIR}/${UTDPYTHON_PNAME}
+
+#destination of output executable
+PNAME=utdpython3
+PYTHON_MAJOR_RELEASE=3.12
+PYTHON_MINOR_RELEASE=16
+PYTHON_RELEASE_NUM=${PYTHON_MAJOR_RELEASE}.${PYTHON_MINOR_RELEASE}
+LIB_BASE_PNAME=libutd_python
+PYTHONDIR=${UTD_TOPDIR}/pgms/python/Python-${PYTHON_RELEASE_NUM}
+PYTHONBUILDDIR=build.${UTDTOOLSOS}
+PYTHON_CONFIGURE=${PYTHONDIR}/configure
+LIB_PNAME=${LIB_BASE_PNAME}${PYTHON_MAJOR_RELEASE}
+PYTHONSRC=Python-${PYTHON_RELEASE_NUM}.tgz
+PYTHON_RELEASE_DIR=${UTD_LIB_DIR}/python.${PYTHON_RELEASE_NUM}
+DEST=${PYTHON_RELEASE_DIR}/bin/
+NEW_PYTHONPATCHFILE=python.patch.`date +%d%b%Y`
+TCL_CONFIG=-I${abs_builddir}/../../../libs/tcl/unix
+
+# Comment out next line if you don't need a proxy.
+# PYTHON_NEEDS_PROXY=--proxy hostname:3128
+PYTHON_NEEDS_PROXY=
+TCLTK_CFLAGS=-I${UTD_INCLUDEDIR} -I${UTD_INCLUDEDIR}/tcl -I${UTD_INCLUDEDIR}/tk ${X_CFLAGS} ${TCL_CONFIG}
+TCLTK_LIBS=${TK_LIB_SPEC} ${TCL_LIB_SPEC} ${X_LIBS} -L${libdir} -lutd -lm
+CONFIG_OPTIONS=--prefix=${PYTHON_RELEASE_DIR} --enable-shared --with-ensurepip=install
+CONFIG_OPTIONS_OPT=--prefix=${PYTHON_RELEASE_DIR} --enable-optimizations --enable-shared --with-ensurepip=install
+
+# Uncomment next line on Mac
+CONFIG2_OPTIONS=--with-openssl=$(OPENSSL_PATH)
+
+# If you want to build RCS directories when patching touch this file.
+PYTHON_BUILD_RCS=${ICDIR}/lib/python/src/build_rcs
+
+# Extra packages
+EXTRA_PYTHON_PACKAGES= \
+	networkx \
+	more_itertools \
+	tqdm
+
+
+#where the object code is located
+objdir=../obj${OSUFFIX}
+O=${objdir}/
+
+# how to make syntax program
+${DEST}${PNAME}:
+	-@echo "making optimized version of Python..." ; \
+	( cd ${PYTHONBUILDDIR} ; make install ) ; \
+	( cd ${UTD_BIN_DIR} ; test -e utdpython || ln -s ../../lib/${ICOS}/python.${PYTHON_RELEASE_NUM}/bin/python${PYTHON_MAJOR_RELEASE} utdpython ) ;
+	( cd ${UTD_BIN_DIR} ; test -e utdpython3 || ln -s ../../lib/${ICOS}/python.${PYTHON_RELEASE_NUM}/bin/python${PYTHON_MAJOR_RELEASE} utdpython3 ) ;
+	( cd ${UTD_BIN_DIR} ; test -e utdpython${PYTHON_MAJOR_RELEASE}-config || ln -s ../../lib/${ICOS}/python.${PYTHON_RELEASE_NUM}/bin/python${PYTHON_MAJOR_RELEASE}-config utdpython${PYTHON_MAJOR_RELEASE}-config ) ;
+	( cd ${UTD_BIN_DIR} ; test -e twpip3 || ln -s ../../lib/${ICOS}/python.${PYTHON_RELEASE_NUM}/bin/pip${PYTHON_MAJOR_RELEASE} twpip3 ) ;
+	echo "install complete..." ;
+	
+install:${DEST}${PNAME}
+
+all:${DEST}${PNAME}
+
+clean: 
+	( cd $(PYTHONBUILDDIR) ; ${RM} -rf * ; )
+
+cleanold: 
+	( cd $(PYTHONBUILDDIR) ; find . -name "*.old" -exec \rm -f {} \; -print )
+
+distclean: clean
+	${RM} ${DEST}${PNAME}
+	${RM} -rf ${PYTHON_RELEASE_DIR}
+	${RM} -rf ${UTD_LIB_DIR}/python
+	( cd $(PYTHONDIR) ; make distclean ; )
+	@( cd ${PYTHON_RELEASE_DIR}/include ; test -e python || ln -s python${PYTHON_MAJOR_RELEASE} python ) ;
+	-@( cd ${PYTHON_RELEASE_DIR}/lib ; test -e ${LIB_BASE_PNAME}${SHLIB_EXT} || ln -s ${LIB_PNAME}${SHLIB_EXT}.1.0 ${LIB_BASE_PNAME}${SHLIB_EXT} ) ;
+	-@( cd ${PYTHON_RELEASE_DIR}/lib ; mv libutd_python* ../../ ) ;
+	-@( cd ${DEST} ; test -e utdpython3 || ln -s python3 utdpython3 ) ;
+	-@( cd ${DEST} ; test -e twpip3 || ln -s pip3 twpip3 ) ;
+	-@( cd ${DEST} ; test -e utdpython || ln -s python3 utdpython; echo "" ) ;
+	
+cleandir: 
+	${RM} -rf ${PYTHON_RELEASE_DIR}
+
+# how to build makefile dependencies
+config : ${PYTHONBUILDDIR}
+	echo "configuring optimized version of Python..." ; \
+	( cd ${PYTHONBUILDDIR} ; CC="${CC}" TCLTK_CFLAGS="${TCLTK_CFLAGS}" TCLTK_LIBS="${TCLTK_LIBS}" ac_cv_func_pipe2=no \
+		${PYTHON_CONFIGURE} $(CONFIG_OPTIONS_OPT) $(CONFIG2_OPTIONS) TCLTK_CFLAGS="${TCLTK_CFLAGS}" TCLTK_LIBS="${TCLTK_LIBS}" ; ) ; \
+
+${SRC} :
+	-@if test -f $(PYTHON_BUILD_RCS) ; then \
+	  echo "Create RCS directories." ;\
+	  ( cd ../ ; gzip -d -c $(PYTHONSRC) | tar xvf - ; cd realsrc ; make -f ../src/Makefile.$(ICOS) rcs_build ; patch -p0 < $(PYTHONPATCHFILE) ) ; \
+	else \
+	  echo "No need to create RCS directories."; \
+	  ( cd ../ ; gzip -d -c $(PYTHONSRC) | tar xvf - ; cd realsrc ; patch -p0 < $(PYTHONPATCHFILE) ) ; \
+	fi ;
+	( cd ../realsrc/Tools/gdb ; ln -s libpython.py libutd_python.py )
+
+release: ${DEST}${PNAME}
+	echo "Create Python release ${PYTHON_RELEASE_NUM}"
+	-@( cd ${UTD_LIB_DIR} ; find . -name '__pycache__' -print -exec \rm -rf {} \; ; tar cvf - ${ICOS}/python.${PYTHON_RELEASE_NUM} ${ICOS}/python | gzip -9 -c >python.dbin.${ICOS}.${PYTHON_RELEASE_NUM}.tgz )
+	( cd ${UTD_LIB_DIR} ; tar cvf - ${ICOS}/python.${PYTHON_RELEASE_NUM} ${ICOS}/python ${ICOS}/libutd_python* | gzip -9 -c >python.dbin.${ICOS}.${PYTHON_RELEASE_NUM}.tgz )
+	( cd ${UTD_LIB_DIR} ; tar cvhf - ${ICOS}/libutd_${UTDPYTHON_PNAME} | gzip -9 -c >foo_utdpython.tgz )
+	( cd ${UTD_LIB_DIR} ; utdpython_release_build python.dbin.${ICOS}.${PYTHON_RELEASE_NUM}.tgz foo_utdpython.tgz )
+	echo "You should move ${UTD_LIB_DIR}/python.dbin.${ICOS}.${PYTHON_RELEASE_NUM}.tgz to /arch now"
+
+releaseclean: 
+	echo "Cleaning Python release ${PYTHON_RELEASE_NUM}"
+	( cd ${UTD_LIB_DIR} ; rm -f python.dbin.${ICOS}.${PYTHON_RELEASE_NUM}.tgz )
+
+${PYTHONBUILDDIR}:
+	mkdir ${PYTHONBUILDDIR}
+
+sources :
+	@echo "No sources need to be retrieved for Python..."
+
+patched :
+	@echo "Checking files of Python which have been modified."
+	( cd $(PYTHONDIR) ; find . -name "*,v" -print )
+
+patch : cleanold
+	@echo "Building patch file."
+	@echo "searching for RCS directories..." 
+	@echo "make sure the following enter the patch file"
+	@echo "If not, build the RCS directory and move the ,v file."
+	( cd $(PYTHONDIR) ; find . -name "*,v" -print )
+	@echo "building patch file: $(NEW_PYTHONPATCHFILE)"
+	( cd $(PYTHONDIR) ; \
+	  ICPATCHFILE=${NEW_PYTHONPATCHFILE} ; \
+	  export ICPATCHFILE ; \
+	  pfiles=`find . -name "*,v" -print | sed -e 's/RCS\///g' | sed -e 's/,v//g'` ; \
+	  echo "$${pfiles}" > ../src/patch_files ; \
+	  cat /dev/null > $(NEW_PYTHONPATCHFILE) ; \
+	  for file in $${pfiles} ; do \
+	    icpatches $${file} ;\
+	  done ; \
+	)
+	@echo ""
+	@echo "Finished building patch file: $(NEW_PYTHONPATCHFILE)"
+	@echo ""
+
+rcs_build : 
+	@echo "Create RCS directories."
+	( cd ../realsrc; echo "pwd:`pwd`"; pdirs=`twpatchlist -dir $(PYTHONPATCHFILE)` ;\
+	for dname in $${pdirs} ; do \
+	    dpath=$${dname}/RCS ;\
+	    echo "mkdir $${dpath}" ;\
+	    mkdir $${dpath} ;\
+	  done ;\
+	) 
+	( cd ../realsrc; echo "pwd:`pwd`"; files=`twpatchlist $(PYTHONPATCHFILE)` ;\
+	for f in $${files} ; do \
+	    dname=`dirname $${f}` ;\
+	    shortname=`basename $${f}` ;\
+	    ( cd $${dname} ; ci $${shortname} < /dev/null ; co -l $${shortname} ); \
+	  done ;\
+	) 
+
+extra_packages :
+	@for pkg in $(EXTRA_PYTHON_PACKAGES); do \
+	  echo "Installing extra package: $$pkg"; \
+	  twpip3 install -v $$pkg $(PYTHON_NEEDS_PROXY) ;\
+	done;
+
+# end makefile

@@ -69,7 +69,7 @@ REVISIONS:
 #undef _POSIX_C_SOURCE
 #endif /* _POSIX_C_SOURCE */
 #define PY_SSIZE_T_CLEAN  /* Make "s#" use Py_ssize_t rather than int. */
-#include <Python.h>
+#include <python3.12/Python.h>
 #include <tcl/tcl.h>
 #include "py.h"
 #include <tcl/tclInt.h>

@@ -12,8 +12,9 @@ libutdtools_tclpython_la_LDFLAGS = -version-info 1:0:0
 UTDTOOLSLIB = @prefix@/lib/${UTDTOOLSOS}
 
 libutdtools_tclpython_la_LIBADD = \
+  -L$(UTDTOOLSLIB)/python.3.12.16/lib \
+  -lpython3.12 \
   -L$(UTDTOOLSLIB) \
-  -lutdtools_python \
   -lutd 
 
 
@@ -24,7 +25,7 @@ AM_CPPFLAGS =\
 	-I@abs_srcdir@/src \
         -I@abs_top_builddir@/../../utd/automake/src \
 	-I@UTDTOOLS_ROOT_ENV_VARIABLE@/include \
-	-I@abs_srcdir@/../../../pgms/python/src/Include \
+	-I@libdir@/python.3.12.16/include \
 	-I@abs_builddir@/../../../pgms/python/automake
 
 # Need to store off config data for other programs

@@ -5,6 +5,9 @@ DESCRIPTION:Include file for Python interpreter functions.
 DATE:	    Sun Aug 11 23:19:23 CDT 2019
 REVISIONS:  
  * $Log: py.c,v $
+ * Revision 1.1  2026/11/26 03:27:23  billswartz7
+ * Initial revision
+ *
  * Revision 1.9  2019/09/16 19:27:57  bills
  * Got rid of a branch that wasn't fruitful.
  *
@@ -45,7 +48,7 @@ REVISIONS:
 #undef _POSIX_C_SOURCE
 #endif /* _POSIX_C_SOURCE */
 #define PY_SSIZE_T_CLEAN  /* Make "s#" use Py_ssize_t rather than int. */
-#include <python/Python.h>
+#include <python3.12/Python.h>
 #include "py.h"
 
 /* ********************** TYPE DEFINITIONS ************************* */
@@ -117,13 +120,16 @@ UTDTCL_PYPTR utDpython_new_interpreter(INT argc,char *argv[] )
     const wchar_t *rootdir ;		/* the python root directory */
     size_t len ;			/* length of root directory */
     char  pwd_buf[LRECL] ;		/* space for woriking directory */
-    UTDDSTRING path_buf ;			/* path buffer */
+    UTDDSTRING path_buf ;		/* path buffer */
+    PyConfig config ;			/* Python configuration */
     INT i ;				/* arguement counter */
     FUNC_NAME("utDpython_new_interpreter") ;
     
     if( InterpCountS == 0 ){
 	// First time initializing Python
-	Py_NoSiteFlag = 1 ;
+ 	PyConfig_InitPythonConfig(&config) ;
+ 	config.site_import = 0 ; /* Replaces Py_NoSiteFlag = 1 */
+ 
 	/* Add a built-in module, before Py_Initialize */
 	PyImport_AppendInittab("utdtcl", PyInit_utdtcl) ;
 	/* Now set the Python home root directory which is OS dependent */
@@ -134,7 +140,16 @@ UTDTCL_PYPTR utDpython_new_interpreter(INT argc,char *argv[] )
 	  python_path = utDdstring_printf( &path_buf, "%s/%s", utddir, utdversion) ;
 	  rootdir = Py_DecodeLocale(python_path, &len) ;
 	  if( rootdir ){
-	    Py_SetPythonHome(rootdir) ;
+	    PyStatus status = PyConfig_SetString(&config, &config.home, rootdir ) ;
+	    if( PyStatus_Exception(status)) {
+	      PyConfig_Clear(&config) ;
+	      Py_ExitStatusException(status) ;
+	    }
+	    status = Py_InitializeFromConfig(&config) ;
+	    PyConfig_Clear(&config) ;
+	    if( PyStatus_Exception(status)) {
+	      Py_ExitStatusException(status) ;
+	    }
 	  }
 	  wchar_t *cur_path_p = Py_GetPath() ;
 	  if( cur_path_p ){
@@ -144,7 +159,6 @@ UTDTCL_PYPTR utDpython_new_interpreter(INT argc,char *argv[] )
 	}
 	utDpython_install_pure() ;
 	Py_Initialize() ;
-	PyEval_InitThreads() ;
 	GlobalThreadS = PyEval_SaveThread() ;
     }
     
@@ -196,17 +210,19 @@ void utDpython_delete_interpreter(UTDTCL_PYPTR interp )
 {
     PyEval_RestoreThread(interp->thread_state);
     Py_EndInterpreter(interp->thread_state);
-    PyEval_ReleaseLock();
+
+    /* Re-attach GlobalThreadS to the held GIL, then release the GIL */
+    PyThreadState_Swap(GlobalThreadS);
+    GlobalThreadS = PyEval_SaveThread();
     
     UTDFREE(interp) ;
     InterpCountS-- ;
     
-    if(InterpCountS == 0){
-        // no remaining sub-interpreters
-        // Clean up Python's interpreter
-	PyEval_RestoreThread(GlobalThreadS) ;
-        Py_Finalize();
-	GlobalThreadS = NULL ;
+    if (InterpCountS == 0) {
+        /* no remaining sub-interpreters; clean up main interpreter */
+        PyEval_RestoreThread(GlobalThreadS);
+        Py_FinalizeEx();
+        GlobalThreadS = NULL;
     }
 } /* end utDpython_delete_interpreter() */
 
@@ -282,12 +298,9 @@ int utDpython_test_command(UTDTCL_PYPTR interp, const char *str)
     PyCompilerFlags comp_flags ; 	/* compiler flags */
 
     PyEval_RestoreThread(GlobalThreadS) ;
-    tmp_thread_state = Py_NewInterpreter() ;
 
-    PyEval_SaveThread() ;
-
-    /* Now jump to new thread state */
-    PyEval_RestoreThread(tmp_thread_state) ;
+    /* Creates subinterpreter, holds GIL, and activates tmp_thread_state */
+    tmp_thread_state = Py_NewInterpreter();
 
     (void) memset( (char *)&comp_flags, 0L, sizeof(comp_flags));
     comp_flags.cf_flags = PyCF_ONLY_AST ;
@@ -299,10 +312,14 @@ int utDpython_test_command(UTDTCL_PYPTR interp, const char *str)
     } else {
       res = -1 ;
     }
-    PyThreadState_Clear(tmp_thread_state) ;
-    Py_EndInterpreter(tmp_thread_state) ;
-    PyEval_ReleaseLock() ;
-    return(res);
+    /* Destroys tmp_thread_state; GIL remains held with current tstate == NULL */
+    Py_EndInterpreter(tmp_thread_state);
+
+    /* Re-attach GlobalThreadS to the held GIL, then release the GIL */
+    PyThreadState_Swap(GlobalThreadS);
+    PyEval_SaveThread();
+
+    return(res) ;
 
 } /* end utDpython_test_command() */
 
@@ -474,7 +491,7 @@ static void print_python_error_code(PyObject *exception,PyObject *v, PyObject *t
     PyException_SetTraceback(v, tb);
     if (!(exception))
         return;
-    hook = _PySys_GetObjectId(&PyId_excepthook);
+    hook = PySys_GetObject("excepthook");
     if (hook) {
         PyObject* stack[3];
         PyObject *result;

@@ -34,7 +34,8 @@ setenv UTDTOOLS `dirname $cur_wd`
 setenv UTDTOOLSVERSION `basename $cur_wd`
 unsetenv cur_wd
 
-setenv PYTHON_NUM_RELEASE 3.8
+setenv PYTHON_NUM_RELEASE 3.12.16
+setenv PYTHON_MAJOR_RELEASE 3.12
 
 # delete out any reference to ./utd.tools/bin in path.
 set newpath = `echo $path | sed -e 's/[^ ]*utd.tools[^ ]*//g' `
@@ -58,8 +59,8 @@ if( $status != 0 ) then
 endif
 
 setenv UTDTOOLSOS `$UTDTOOLS/$UTDTOOLSVERSION/bin/utduname`
-setenv UTDPYTHONHOME $UTDTOOLS/$UTDTOOLSVERSION
-setenv UTDPYTHONPATH ~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}/python${PYTHON_NUM_RELEASE}/lib-dynload
+setenv PYTHONHOME $UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+setenv PYTHONPATH ~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 
 # add utd tools binary to search path
 # allows user to type in utd.tools command without full pathname.
@@ -138,8 +139,8 @@ endif
 echo "UTDTOOLS has been set to $UTDTOOLS"
 echo "UTDTOOLSOS has been set to $UTDTOOLSOS"
 echo "UTDTOOLSVERSION has been set to $UTDTOOLSVERSION"
-echo "UTDPYTHONHOME has been set to $UTDPYTHONHOME"
-echo "UTDPYTHONPATH has been set to $UTDPYTHONPATH"
+echo "PYTHONHOME has been set to $PYTHONHOME"
+echo "PYTHONPATH has been set to $PYTHONPATH"
 echo "DISPLAY has been set to $DISPLAY"
 if( $UTDTOOLSOS == "HP-UX" ) then
   echo "SHLIB_PATH has been set to:"
