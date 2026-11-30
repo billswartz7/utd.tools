@@ -148,6 +148,7 @@ top_builddir = @top_builddir@
 top_srcdir = @top_srcdir@
 UTD_TOPDIR = @top_srcdir@/../../..
 UTD_INCLUDEDIR = @top_srcdir@/../../../include
+UTD_LIBDIR = @abs_builddir@/../../../libs
 OPENSSL_PATH = @with_openssl@
 
 
@@ -180,7 +181,7 @@ TCL_CONFIG=-I${abs_builddir}/../../../libs/tcl/unix
 # Comment out next line if you don't need a proxy.
 # PYTHON_NEEDS_PROXY=--proxy hostname:3128
 PYTHON_NEEDS_PROXY=
-TCLTK_CFLAGS=-I${UTD_INCLUDEDIR} -I${UTD_INCLUDEDIR}/tcl -I${UTD_INCLUDEDIR}/tk ${X_CFLAGS} ${TCL_CONFIG}
+TCLTK_CFLAGS=-I${UTD_INCLUDEDIR} -I${UTD_INCLUDEDIR}/tcl -I${UTD_INCLUDEDIR}/tk -I${UTD_LIBDIR}/tcl/unix -I${UTD_LIBDIR}/tk/unix ${X_CFLAGS} ${TCL_CONFIG}
 TCLTK_LIBS=${TK_LIB_SPEC} ${TCL_LIB_SPEC} ${X_LIBS} -L${libdir} -lutd -lm
 CONFIG_OPTIONS=--prefix=${PYTHON_RELEASE_DIR} --enable-shared --with-ensurepip=install
 CONFIG_OPTIONS_OPT=--prefix=${PYTHON_RELEASE_DIR} --enable-optimizations --enable-shared --with-ensurepip=install
@@ -202,6 +203,8 @@ EXTRA_PYTHON_PACKAGES= \
 objdir=../obj${OSUFFIX}
 O=${objdir}/
 
+all: config ${DEST}${PNAME}
+
 # how to make syntax program
 ${DEST}${PNAME}:
 	-@echo "making optimized version of Python..." ; \
@@ -214,7 +217,6 @@ ${DEST}${PNAME}:
 	
 install:${DEST}${PNAME}
 
-all:${DEST}${PNAME}
 
 clean: 
 	( cd $(PYTHONBUILDDIR) ; ${RM} -rf * ; )

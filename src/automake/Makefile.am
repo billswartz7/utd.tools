@@ -45,6 +45,7 @@ AUTOMAKE_DIRS = \
 	 libs/js/automake \
 	 libs/gui/automake \
 	 libs/base/automake \
+	 libs/python/automake \
 	 libs/tclpython/automake \
 	 libs/sverilog/automake \
 	 libs/prtable/automake \
@@ -87,9 +88,8 @@ config:
 	(echo "configuring js..."; cd ${abs_builddir}/libs/js/automake ; ${abs_top_srcdir}/libs/js/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring sverilog..."; cd ${abs_builddir}/libs/sverilog/automake ; ${abs_top_srcdir}/libs/sverilog/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring prtable..."; cd ${abs_builddir}/libs/prtable/automake ; ${abs_top_srcdir}/libs/prtable/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ )
-	(echo "configuring tcludp..."; cd ${abs_builddir}/libs/tcludp/automake ; ${abs_top_srcdir}/libs/tcludp/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-x --with-tcl=../../tcl/unix --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_OPTS2@ @UTDTOOLS_DEBUG_BUILD@ )
-	(echo "configuring python..."; cd ${abs_builddir}/pgms/python/automake && ${abs_top_srcdir}/pgms/python/automake/configure --prefix=@prefix@ --with-tcl=${abs_builddir}/libs/tcl/unix --with-tk=${abs_builddir}/libs/tk/unix --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ @UTDTOOLS_OPENSSL_DIR@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ && make config )
-	(echo "configuring python..."; cd ${abs_builddir}/pgms/python/automake && ${abs_top_srcdir}/pgms/python/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ @UTDTOOLS_OPENSSL_DIR@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ && make config )
+	(echo "configuring tcludp..."; cd ${abs_builddir}/libs/tcludp/automake ; ${abs_top_srcdir}/libs/tcludp/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-tcl=../../tcl/unix @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_OPTS2@ @UTDTOOLS_DEBUG_BUILD@ )
+	(echo "configuring python..."; cd ${abs_builddir}/pgms/python/automake && ${abs_top_srcdir}/pgms/python/automake/configure --prefix=@prefix@ --with-x --with-tcl=../../../libs/tcl/unix --with-tk=../../../libs/tk/unix --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ @UTDTOOLS_OPENSSL_DIR@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring tclpython..."; cd ${abs_builddir}/libs/tclpython/automake ; ${abs_top_srcdir}/libs/tclpython/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring byacc..."; cd ${abs_builddir}/pgms/byacc/automake;${abs_top_srcdir}/pgms/byacc/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring cometFlow..."; cd ${abs_builddir}/pgms/cometFlow/automake;${abs_top_srcdir}/pgms/cometFlow/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-x --with-tcl=../../../libs/tcl/unix --with-tk=../../../libs/tk/unix @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ @UTDTOOLS_GRAPHICS_BUILD@ )
