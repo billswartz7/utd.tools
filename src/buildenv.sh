@@ -42,7 +42,8 @@ echo "Initializing the UTD tools environment variables..."
 # set utdtools environment variable.  This is a must.
 # it must be the pathname of the root directory.
 UTDTOOLS=`pwd`
-PYTHON_NUM_RELEASE=3.8
+PYTHON_NUM_RELEASE=3.12.16
+PYTHON_MAJOR_RELEASE=3.12
 UTDTOOLSVERSION=v1.0.0
 
 # delete out any reference to ./utdtools/bin in path.
@@ -67,8 +68,8 @@ uname > /dev/null || {
 
 UTDTOOLSOS=`$UTDTOOLS/bin/utduname`
 UTDTOOLSINSTALLDIR=`dirname $UTDTOOLS`
-UTDPYTHONHOME=$UTDTOOLSINSTALLDIR/$UTDTOOLSVERSION
-UTDPYTHONPATH=~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}/python${PYTHON_NUM_RELEASE}/lib-dynload
+PYTHONHOME=$UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+PYTHONPATH=~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 
 # add utdtools binary to search path
 # allows user to type in utdtools without full pathname.
@@ -79,30 +80,30 @@ DISPLAY=${DISPLAY=:0}
 
 if [ $UTDTOOLSOS = "HP-UX" ] ; then
   NEWLD=`echo $SHLIB_PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-  SHLIB_PATH="${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
+  SHLIB_PATH="${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
   unset NEWLD
 elif [ $UTDTOOLSOS = "AIX" ] ; then
   NEWLD=`echo $LIBPATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-  LIBPATH="${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
+  LIBPATH="${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
   unset NEWLD
 elif [ $UTDTOOLSOS = "Darwin" -o $UTDTOOLSOS = "Darwin-arm64" ] ; then
   NEWLD=`echo $DYLD_LIBRARY_PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-  DYLD_LIBRARY_PATH="${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
+  DYLD_LIBRARY_PATH="${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
   unset NEWLD
 else
   NEWLD=`echo $LD_LIBRARY_PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-  LD_LIBRARY_PATH="${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
+  LD_LIBRARY_PATH="${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$NEWLD"
   unset NEWLD
 fi
 
 echo "UTDTOOLS has been set to $UTDTOOLS"
 echo "UTDTOOLSOS has been set to $UTDTOOLSOS"
 echo "UTDTOOLSINSTALLDIR has been set to $UTDTOOLSINSTALLDIR"
-echo "UTDPYTHONHOME has been set to $UTDPYTHONHOME"
-echo "UTDPYTHONPATH has been set to $UTDPYTHONPATH"
+echo "PYTHONHOME has been set to $PYTHONHOME"
+echo "PYTHONPATH has been set to $PYTHONPATH"
 echo "DISPLAY has been set to $DISPLAY"
 export PATH UTDTOOLS UTDTOOLSVERSION UTDTOOLSOS DISPLAY UTDTOOLSINSTALLDIR
-export UTDPYTHONHOME UTDPYTHONPATH 
+export PYTHONHOME PYTHONPATH 
 if [ $UTDTOOLSOS = "HP-UX" ] ; then
   echo "SHLIB_PATH has been set to:"
   echo "    $SHLIB_PATH"

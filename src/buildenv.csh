@@ -32,7 +32,8 @@ echo "Initializing the UTD Tools environment variables..."
 setenv UTDTOOLS `pwd`
 
 # This has to make the utdPython release
-setenv PYTHON_NUM_RELEASE 3.8
+setenv PYTHON_NUM_RELEASE 3.12.16
+setenv PYTHON_MAJOR_RELEASE 3.12
 setenv UTDTOOLSVERSION v1.0.0
 
 # delete out any reference to ./utdtools/bin in path.
@@ -58,8 +59,8 @@ endif
 
 setenv UTDTOOLSOS `$UTDTOOLS/bin/utduname`
 setenv UTDTOOLSINSTALLDIR `dirname $UTDTOOLS`
-setenv UTDPYTHONHOME $UTDTOOLSINSTALLDIR/$UTDTOOLSVERSION
-setenv UTDPYTHONPATH ~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/python${PYTHON_NUM_RELEASE}/site-packages:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}/python${PYTHON_NUM_RELEASE}/lib-dynload
+setenv PYTHONHOME $UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+setenv PYTHONPATH ~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 
 # add utd tools binary to search path
 # allows user to type in utdtools command without full pathname.
@@ -71,13 +72,13 @@ if( $UTDTOOLSOS == "HP-UX" ) then
   set test = ${?SHLIB_PATH}
   if $test != 1 then
 
-    setenv SHLIB_PATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}"
+    setenv SHLIB_PATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}"
 
   else
 
     # delete out any reference to ./utdtools/ in LD_LIBRARY_PATH.
     set newld = `echo $SHLIB_PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-    setenv SHLIB_PATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
+    setenv SHLIB_PATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
     unset newld
   endif
 else if( $UTDTOOLSOS == "AIX" ) then
@@ -85,13 +86,13 @@ else if( $UTDTOOLSOS == "AIX" ) then
   set test = ${?LIBPATH}
   if $test != 1 then
 
-    setenv LIBPATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}"
+    setenv LIBPATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}"
 
   else
 
     # delete out any reference to ./utdtools/ in LIBPATH.
     set newld = `echo $LIBPATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-    setenv LIBPATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
+    setenv LIBPATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
     unset newld
   endif
 
@@ -100,13 +101,13 @@ else if( $UTDTOOLSOS == "Darwin" || $UTDTOOLSOS == "Darwin-arm64" ) then
   set test = ${?DYLD_LIBRARY_PATH}
   if $test != 1 then
 
-    setenv DYLD_LIBRARY_PATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}"
+    setenv DYLD_LIBRARY_PATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}"
 
   else
 
     # delete out any reference to ./utdtools/ in LIBPATH.
     set newld = `echo $DYLD_LIBRARY_PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-    setenv DYLD_LIBRARY_PATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
+    setenv DYLD_LIBRARY_PATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
     unset newld
   endif
 
@@ -115,13 +116,13 @@ else
   set test = ${?LD_LIBRARY_PATH}
   if $test != 1 then
 
-    setenv LD_LIBRARY_PATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}"
+    setenv LD_LIBRARY_PATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}"
 
   else
 
   # delete out any reference to ./utdtools/ in LD_LIBRARY_PATH.
     set newld = `echo $LD_LIBRARY_PATH | awk -F: 'BEGIN { first = 1 } { for( i = 1 ; i <= NF ; i++ ){ if( $i !~ /utdtools/ ){ if( first ){ first = 0 ; } else { printf( ":" ) ; } printf( "%s", $i ) ; } } printf( "\n" ) ; }'`
-    setenv LD_LIBRARY_PATH "${UTDTOOLS}/libs:${UTDPYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
+    setenv LD_LIBRARY_PATH "${UTDTOOLS}/libs:${PYTHONHOME}/lib/${UTDTOOLSOS}:$newld"
     unset newld
 
   endif
@@ -138,8 +139,8 @@ endif
 echo "UTDTOOLS has been set to $UTDTOOLS"
 echo "UTDTOOLSOS has been set to $UTDTOOLSOS"
 echo "UTDTOOLSINSTALLDIR has been set to $UTDTOOLSINSTALLDIR"
-echo "UTDPYTHONHOME has been set to $UTDPYTHONHOME"
-echo "UTDPYTHONPATH has been set to $UTDPYTHONPATH"
+echo "PYTHONHOME has been set to $PYTHONHOME"
+echo "PYTHONPATH has been set to $PYTHONPATH"
 echo "DISPLAY has been set to $DISPLAY"
 if( $UTDTOOLSOS == "HP-UX" ) then
   echo "SHLIB_PATH has been set to:"
