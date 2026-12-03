@@ -59,7 +59,8 @@ endif
 
 setenv UTDTOOLSOS `$UTDTOOLS/bin/utduname`
 setenv UTDTOOLSINSTALLDIR `dirname $UTDTOOLS`
-setenv PYTHONHOME $UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+# setenv PYTHONHOME $UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+unsetenv PYTHONHOME
 setenv PYTHONPATH ~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 
 # add utd tools binary to search path

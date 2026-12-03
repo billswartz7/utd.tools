@@ -77,7 +77,7 @@ PKG_CONFIG ?= pkg-config
 SED ?= sed
 BISON ?= bison
 STRIP ?= strip
-PYTHONPGM = @bindir@/utdpython3
+PYTHONPGM = @abs_top_srcdir@/../../../bin/utdpython_build_wrapper
 
 ifeq ($(OS), Darwin)
 PLUGIN_LDFLAGS += -undefined dynamic_lookup

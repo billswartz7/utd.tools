@@ -69,7 +69,15 @@ uname > /dev/null || {
   echo " " ;
 }
 
+orig_os=${UTDTOOLSOS}
 UTDTOOLSOS=`$UTDTOOLS/$UTDTOOLSVERSION/bin/utduname`
+# This can fail during the build process so keep the old value if set
+new_os=${UTDTOOLSOS}
+if [ ! "${new_os}" ] ; then
+  echo "ARRNING: restoring currently install UTDTOOLSOS environment variable." 
+  UTDTOOLSOS=$orig_os
+fi
+
 PYTHONHOME=$UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
 PYTHONPATH=~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 

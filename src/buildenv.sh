@@ -68,7 +68,8 @@ uname > /dev/null || {
 
 UTDTOOLSOS=`$UTDTOOLS/bin/utduname`
 UTDTOOLSINSTALLDIR=`dirname $UTDTOOLS`
-PYTHONHOME=$UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+# PYTHONHOME=$UTDTOOLS/$UTDTOOLSVERSION/lib/$UTDTOOLSOS/python.${PYTHON_NUM_RELEASE}
+unset PYTHONHOME
 PYTHONPATH=~/.local/lib/python${PYTHON_NUM_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/site-packages:${PYTHONHOME}/lib/python.${PYTHON_MAJOR_RELEASE}/lib-dynload
 
 # add utdtools binary to search path

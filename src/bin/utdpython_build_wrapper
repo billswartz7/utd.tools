@@ -1,0 +1,59 @@
+#!/bin/sh
+
+
+
+utdtools=${UTDTOOLS}
+if [ ! "${utdtools}" ] ; then
+  echo "ERROR: UTDTOOLS environment variable not set." 
+  echo "Please set it to the UTDTOOLS root directory using either"
+  echo "source buildenv.sh"
+  echo "or"
+  echo "source buildenv.csh"
+  echo "depending on your shell."
+  exit 1;
+fi
+
+utdtoolsinstalldir=${UTDTOOLSINSTALLDIR}
+if [ ! "${utdtoolsinstalldir}" ] ; then
+  echo "ERROR: UTDTOOLSINSTALLDIR environment variable not set." 
+  echo "source buildenv.sh"
+  echo "or"
+  echo "source buildenv.csh"
+  echo "depending on your shell."
+  exit 1;
+fi
+
+utdtoolsos=${UTDTOOLSOS}
+if [ ! "${utdtoolsos}" ] ; then
+  echo "ERROR: UTDTOOLSOS environment variable not set." 
+  echo "source buildenv.sh"
+  echo "or"
+  echo "source buildenv.csh"
+  echo "depending on your shell."
+  exit 1;
+fi
+
+utdtoolsversion=${UTDTOOLSVERSION}
+if [ ! "${utdtoolsversion}" ] ; then
+  echo "ERROR: UTDTOOLSVERSION environment variable not set." 
+  echo "source buildenv.sh"
+  echo "or"
+  echo "source buildenv.csh"
+  echo "depending on your shell."
+  exit 1;
+fi
+
+save_pwd=`pwd`
+final_root=${UTDTOOLSINSTALLDIR}/${UTDTOOLSVERSION}
+cd $final_root
+src_script=${UTDTOOLS}/init/setenv.sh
+. $src_script >/dev/null 2>&1
+cd $save_pwd
+
+# UTDTOOLS=/home/twolf/utd.tools/src
+# UTDTOOLSINSTALLDIR=/home/twolf/utd.tools
+# UTDTOOLSOS=Linux-x86_64
+# UTDTOOLSVERSION=v1.0.0
+
+exec utdpython3 "$@"
+
