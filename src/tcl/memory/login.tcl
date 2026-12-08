@@ -11,7 +11,7 @@
 # with the namespace changed to ::utdmemory so the two tools can keep
 # separate state while sharing the same exam database.
 #
-package require sqlite3
+# package require sqlite3
 
 namespace eval ::utdmemory {
 
