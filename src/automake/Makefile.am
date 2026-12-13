@@ -6,6 +6,7 @@ SUBDIRS = .
 SUB_DIRS := \
 	 libs/utd/automake \
 	 libs/tcl/unix \
+	 libs/tcltls \
 	 libs/tk/unix \
 	 libs/tix \
 	 libs/blt/automake \
@@ -79,6 +80,7 @@ config:
 	done;
 	(echo "configuring utdlib..."; cd ${abs_builddir}/libs/utd/automake ; ${abs_top_srcdir}/libs/utd/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=$(UTDTOOLS)/libs/utd @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_AUTOTOOLS@ @UTDTOOLS_MEM_DEBUG@ @UTDTOOLS_DEBUG_OPTS@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring tcl..."; cd ${abs_builddir}/libs/tcl/unix ; ${abs_top_srcdir}/libs/tcl/unix/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} --enable-corefoundation=no @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_OPTS2@ @UTDTOOLS_DEBUG_BUILD@ )
+	(echo "configuring tcltls..."; cd ${abs_builddir}/libs/tcltls ; ${abs_top_srcdir}/libs/tcltls/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-tclinclude=${abs_top_srcdir}/../include/ --with-tcl=@abs_builddir@/libs/tcl/unix --with-openssl-dir=@UTDTOOLS_OPENSSL_DIRNAME@ @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_OPTS2@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring tk..."; cd ${abs_builddir}/libs/tk/unix ; ${abs_top_srcdir}/libs/tk/unix/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-x --with-tcl=../../tcl/unix --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} --enable-aqua=no --enable-corefoundation=no --disable-xft --disable-xss @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_OPTS2@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring tix..."; cd ${abs_builddir}/libs/tix ; ${abs_top_srcdir}/libs/tix/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-x --with-tcl=../tcl/unix --with-tk=../tk/unix --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_OPTS2@ @UTDTOOLS_DEBUG_BUILD@ )
 	(echo "configuring expect..."; cd ${abs_builddir}/libs/expect/automake ; ${abs_top_srcdir}/libs/expect/automake/configure --prefix=@prefix@ --libdir=@UTDTOOLS_LIB_DIR@ --bindir=@UTDTOOLS_BIN_DIR@ --with-tclinclude=${abs_top_srcdir}/../include/tcl --with-tcl=@abs_builddir@/libs/tcl/unix --with-buildenv=@UTDTOOLS_BUILD_ENV_VARIABLE@ --with-buildroot=${UTDTOOLS} @UTDTOOLS_THREAD_BUILD@ @UTDTOOLS_SHARED_BUILD@ @UTDTOOLS_DEBUG_BUILD@ )

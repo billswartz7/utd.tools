@@ -47,6 +47,7 @@ AC_DEFUN([AX_CHECK_OPENSSL], [
               ;;
             *) ssldirs="$withval"
 	       UTDTOOLS_OPENSSL_DIR="--with-openssl=$withval"
+	       UTDTOOLS_OPENSSL_DIRNAME="$withval"
               ;;
             esac
         ], [
@@ -67,6 +68,7 @@ AC_DEFUN([AX_CHECK_OPENSSL], [
                 ssldirs="/usr/local/ssl /usr/lib/ssl /usr/ssl /usr/pkg /usr/local /usr /usr/local/src/openssl-1.1.0l /usr/local/opt/openssl@1.1 /opt/homebrew"
             fi
 	    UTDTOOLS_OPENSSL_DIR=""
+	    UTDTOOLS_OPENSSL_DIRNAME=""
         ]
         )
 
@@ -120,5 +122,6 @@ AC_DEFUN([AX_CHECK_OPENSSL], [
     LDFLAGS="$save_LDFLAGS"
     LIBS="$save_LIBS"
     AC_SUBST(UTDTOOLS_OPENSSL_DIR)
+    AC_SUBST(UTDTOOLS_OPENSSL_DIRNAME)
 
 ])
