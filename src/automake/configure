@@ -656,6 +656,7 @@ ac_subst_vars='am__EXEEXT_FALSE
 am__EXEEXT_TRUE
 LTLIBOBJS
 LIBOBJS
+UTDTOOLS_OPENSSL_DIRNAME
 UTDTOOLS_OPENSSL_DIR
 PKG_CONFIG
 MCC
@@ -19877,6 +19878,7 @@ then :
               ;;
             *) ssldirs="$withval"
 	       UTDTOOLS_OPENSSL_DIR="--with-openssl=$withval"
+	       UTDTOOLS_OPENSSL_DIRNAME="$withval"
               ;;
             esac
 
@@ -20002,6 +20004,7 @@ fi
                 ssldirs="/usr/local/ssl /usr/lib/ssl /usr/ssl /usr/pkg /usr/local /usr /usr/local/src/openssl-1.1.0l /usr/local/opt/openssl@1.1 /opt/homebrew"
             fi
 	    UTDTOOLS_OPENSSL_DIR=""
+	    UTDTOOLS_OPENSSL_DIRNAME=""
 
          ;;
 esac
@@ -20080,6 +20083,7 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
     CPPFLAGS="$save_CPPFLAGS"
     LDFLAGS="$save_LDFLAGS"
     LIBS="$save_LIBS"
+
 
 
 
