@@ -23,4 +23,5 @@ else
   exit 1
 fi
 
-exec ${python} "${libpath}/regpractice.py" libpath "${libpath}" "$@"
+export DYLD_LIBRARY_PATH="${UTDTOOLS}/${UTDTOOLSVERSION}/lib/${UTDTOOLSOS}"
+DYLD_LIBRARY_PATH="${DYLD_LIBRARY_PATH}" exec ${python} "${libpath}/regpractice.py" libpath "${libpath}" "$@"
