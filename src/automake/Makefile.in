@@ -1041,7 +1041,17 @@ save_arch:
 	VERSION=`basename ${prefix}` ; \
 	echo "VERSION : $${VERSION} ARCH: $${ARCH}" ; \
 	cd ../; \
-	tar cvf - $${VERSION}/bin/$${ARCH} $${VERSION}/lib/$${ARCH} | gzip -9 -c >${prefix}/../arch/$${VERSION}.$${ARCH}.tgz ; 
+	tar cvf - $${VERSION}/bin/$${ARCH} $${VERSION}/lib/$${ARCH} | bzip2 -9 -c >${prefix}/../arch/$${VERSION}.$${ARCH}.temp.bz2 ; \
+	cd ${prefix}/../arch ; \
+	OUTPUT_DIR=`pwd` ; \
+	mkdir tmp ; \
+	cd tmp ; \
+	bzip2 -d -c ../$${VERSION}.$${ARCH}.temp.bz2 | tar xvf - ; \
+	find . -name '__pycache__' -exec \rm -rf {} \; -print ; \
+	tar cvf - $${VERSION}/bin/$${ARCH} $${VERSION}/lib/$${ARCH} | gzip -9 -c >${prefix}/../arch/$${VERSION}.$${ARCH}.tgz ; \
+	cd $${OUTPUT_DIR} ; \
+	rm -f  $${VERSION}.$${ARCH}.temp.bz2 ; \
+	rm -rf tmp
 
 save_data:
 	cd ${prefix}; \
